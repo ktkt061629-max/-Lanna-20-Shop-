@@ -1,0 +1,7 @@
+project_id = "ryfycndgntbsddzdnpgd"
+
+[functions.promote-first-admin]
+verify_jwt = false
+
+[functions.update-user-role]
+verify_jwt = false

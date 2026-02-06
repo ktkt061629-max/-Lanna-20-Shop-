@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Lanna-inspired warm color palette */
+    --background: 40 33% 97%;
+    --foreground: 25 30% 15%;
+
+    --card: 40 30% 99%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 40 30% 99%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Golden Lanna primary */
+    --primary: 35 65% 50%;
+    --primary-foreground: 40 30% 99%;
+
+    /* Warm cream secondary */
+    --secondary: 35 30% 92%;
+    --secondary-foreground: 25 30% 20%;
+
+    --muted: 35 20% 94%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Deep burgundy accent */
+    --accent: 350 55% 40%;
+    --accent-foreground: 40 30% 99%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 25% 88%;
+    --input: 35 25% 88%;
+    --ring: 35 65% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom Lanna colors */
+    --lanna-gold: 35 65% 50%;
+    --lanna-gold-light: 40 60% 75%;
+    --lanna-gold-dark: 30 70% 35%;
+    --lanna-burgundy: 350 55% 40%;
+    --lanna-burgundy-light: 350 45% 55%;
+    --lanna-terracotta: 20 55% 50%;
+    --lanna-cream: 40 33% 97%;
+    --lanna-brown: 25 30% 25%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(35, 65%, 55%) 0%, hsl(30, 70%, 45%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(35, 60%, 50%) 0%, hsl(350, 55%, 45%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(40, 30%, 99%) 0%, hsl(35, 25%, 96%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(25 30% 15% / 0.08);
+    --shadow-md: 0 8px 24px -8px hsl(25 30% 15% / 0.12);
+    --shadow-lg: 0 16px 48px -16px hsl(25 30% 15% / 0.15);
+    --shadow-gold: 0 8px 24px -8px hsl(35 65% 50% / 0.3);
+
+    --sidebar-background: 40 33% 97%;
+    --sidebar-foreground: 25 30% 15%;
+    --sidebar-primary: 35 65% 50%;
+    --sidebar-primary-foreground: 40 30% 99%;
+    --sidebar-accent: 35 30% 92%;
+    --sidebar-accent-foreground: 25 30% 20%;
+    --sidebar-border: 35 25% 88%;
+    --sidebar-ring: 35 65% 50%;
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 40 20% 95%;
+
+    --card: 25 20% 14%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 25 20% 14%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 35 65% 55%;
+    --primary-foreground: 25 30% 10%;
+
+    --secondary: 25 20% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 25 15% 20%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 350 50% 50%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 35 65% 55%;
+
+    --sidebar-background: 25 25% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 35 65% 55%;
+    --sidebar-primary-foreground: 25 30% 10%;
+    --sidebar-accent: 25 20% 18%;
+    --sidebar-accent-foreground: 40 20% 90%;
+    --sidebar-border: 25 15% 22%;
+    --sidebar-ring: 35 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px -8px hsl(35 65% 50% / 0.4);
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-200;
+  }
+
+  .card-product {
+    @apply bg-card rounded-xl overflow-hidden transition-all duration-300;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-product:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .badge-bestseller {
+    @apply bg-accent text-accent-foreground text-xs font-semibold px-2 py-1 rounded-full;
+  }
+
+  .badge-new {
+    @apply bg-primary text-primary-foreground text-xs font-semibold px-2 py-1 rounded-full;
+  }
+
+  .badge-promo {
+    @apply bg-lanna-terracotta text-white text-xs font-semibold px-2 py-1 rounded-full;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .promo-bar {
+    @apply bg-accent text-accent-foreground;
+    animation: slidePromo 20s linear infinite;
+  }
+
+  @keyframes slidePromo {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .lanna-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='%23C9A962' fill-opacity='0.05'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-md);
+  }
+}
